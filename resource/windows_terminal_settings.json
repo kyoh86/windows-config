@@ -1,0 +1,122 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [],
+  "alwaysShowTabs": false,
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "defaultProfile": "{7e8b35cd-bb21-42bd-bc0b-09dc7298aeb3}",
+  "initialRows": 45,
+  "keybindings": [
+    {
+      "id": "Terminal.FindText",
+      "keys": "ctrl+shift+f"
+    },
+    {
+      "id": "Terminal.DuplicatePaneAuto",
+      "keys": "alt+shift+d"
+    },
+    {
+      "id": "Terminal.OpenNewWindow",
+      "keys": "ctrl+shift+n"
+    }
+  ],
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "profiles": {
+    "defaults": {},
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "colorScheme": "momiji",
+        "commandline": "C:\\WINDOWS\\system32\\wsl.exe --distribution-id {0d7db55d-f45d-442a-bb23-396c03a7bc98} --cd ~ ~/.local/bin/tmux new-session",
+        "cursorColor": "#FFD791",
+        "cursorHeight": 40,
+        "cursorShape": "filledBox",
+        "experimental.retroTerminalEffect": false,
+        "font": {
+          "face": "PlemolJP HS, Symbols Nerd Font Mono",
+          "size": 12
+        },
+        "guid": "{7e8b35cd-bb21-42bd-bc0b-09dc7298aeb3}",
+        "hidden": false,
+        "icon": "C:\\Users\\kyoh86\\Pictures\\Neovim-mark.ico",
+        "intenseTextStyle": "none",
+        "name": "1. Neovim / Ubuntu",
+        "padding": "0",
+        "pathTranslationStyle": "wsl",
+        "scrollbarState": "hidden",
+        "startingDirectory": "~",
+        "suppressApplicationTitle": true,
+        "tabTitle": "Neovim"
+      },
+      {
+        "guid": "{8c987c36-df0f-5b29-82d2-049a1acf8b58}",
+        "hidden": false,
+        "name": "Ubuntu",
+        "source": "Microsoft.WSL"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": false,
+        "name": "cmd"
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": false,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      },
+      {
+        "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+        "hidden": false,
+        "name": "Git Bash",
+        "source": "Git"
+      },
+      {
+        "guid": "{83b2cb32-b253-5ae0-8ec4-085ec03eff37}",
+        "hidden": false,
+        "name": "Minecraft",
+        "source": "Microsoft.WSL"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "background": "#140C0C",
+      "black": "#140C0C",
+      "blue": "#4884D2",
+      "brightBlack": "#5A4E4E",
+      "brightBlue": "#89B7E1",
+      "brightCyan": "#69B2AC",
+      "brightGreen": "#9ABE86",
+      "brightPurple": "#EEA1D1",
+      "brightRed": "#F5875B",
+      "brightWhite": "#E6E3E3",
+      "brightYellow": "#FFD791",
+      "cursorColor": "#FFFFFF",
+      "cyan": "#1F90A8",
+      "foreground": "#E6E3E3",
+      "green": "#348C4E",
+      "name": "momiji",
+      "purple": "#A55AAA",
+      "red": "#DA5774",
+      "selectionBackground": "#FFFFFF",
+      "white": "#A09999",
+      "yellow": "#E7A82B"
+    }
+  ],
+  "showTabsInTitlebar": false,
+  "tabWidthMode": "titleLength",
+  "themes": [],
+  "useAcrylicInTabRow": true
+}

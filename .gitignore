@@ -9,5 +9,3 @@
 !/wezterm/
 !/setup/
 !/resource/
-/resource/*
-!/resource/start_inkdrop.ps1
