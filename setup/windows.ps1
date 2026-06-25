@@ -50,12 +50,15 @@ Set-content -Path ~/.wslconfig -Value "[wsl2]","networkingMode = Mirrored"
 
 # Inkdropを起動してすぐ最小化するスクリプトをスタートアップタスクに追加しておく（リモートサーバーとして利用）
 $User = "kyoh86"
-$Script = "~\Application\start_inkdrop.ps1"
+$Script = "~\Applications\start_inkdrop.ps1"
+$InkdropConfig = Join-Path $env:APPDATA "inkdrop"
+New-Item -Path $InkdropConfig -ItemType Directory -Force
 Copy-Item -Path ../resource/start_inkdrop.ps1 -Destination $Script
+Copy-Item -Path ../resource/inkdrop_init.js -Destination (Join-Path $InkdropConfig "init.js")
 
 $Startup = New-ScheduledTaskTrigger -AtLogOn -User $User
-$Action = New-ScheduledTaskAction -Execute powershell -Argument "-ExecutionPolicy ByPass -WindowStyle Hidden $Script"
-Register-ScheduledTask -User $User -TaskName "Startup Inkdrop" -TaskPath "\kyoh86-personal\" -Action $Action
+$Action = New-ScheduledTaskAction -Execute powershell -Argument "-ExecutionPolicy ByPass -WindowStyle Hidden -File `"$Script`""
+Register-ScheduledTask -User $User -TaskName "Startup Inkdrop" -TaskPath "\kyoh86-personal\" -Trigger $Startup -Action $Action
 
 # Windows Terminal
 Copy-Item -Path ../resource/windows_terminal_settings.json -Destination "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_*\LocalState\settings.json"
