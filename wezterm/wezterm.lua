@@ -29,9 +29,9 @@ local function profile(label, domain)
 end
 
 config.launch_menu = {
-  profile("Windows PowerShell"),
-  profile("1. Neovim / Ubuntu", neovim),
+  profile("Neovim / Ubuntu", neovim),
   profile("Ubuntu", "WSL:Ubuntu"),
+  profile("Windows PowerShell"),
   profile("cmd"),
   -- Azure's connection provider is built into Windows Terminal.
   {
