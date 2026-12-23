@@ -65,6 +65,8 @@ config.mouse_bindings = {
   { event = { Down = { streak = 1, button = { WheelLeft = 1 } } }, mods = "NONE", action = act.Nop },
   { event = { Down = { streak = 1, button = { WheelRight = 1 } } }, mods = "NONE", action = act.Nop },
   { event = { Down = { streak = 1, button = "Right" } }, mods = "NONE", action = act.PasteFrom("Clipboard") },
+  { event = { Down = { streak = 1, button = "Left" } }, mods = "CTRL", action = act.Nop },
+  { event = { Up = { streak = 1, button = "Left" } }, mods = "CTRL", action = act.OpenLinkAtMouseCursor },
 }
 -- Keep the selection for Ctrl+Shift+C without changing the clipboard on release.
 for streak = 1, 3 do
