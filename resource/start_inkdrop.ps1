@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$exePath = Join-Path $env:LOCALAPPDATA "inkdrop\Inkdrop.exe"
+$exePath = Join-Path $env:LOCALAPPDATA "Programs\Inkdrop\Inkdrop.exe"
 $processName = "Inkdrop"
 
 if (-not (Test-Path -LiteralPath $exePath)) {
@@ -9,17 +9,34 @@ if (-not (Test-Path -LiteralPath $exePath)) {
 
 # The startup task should only warm up Inkdrop. If it is already running,
 # starting a second instance may trigger Electron's single-instance restore path.
+$sessionId = (Get-Process -Id $PID).SessionId
 $existing = Get-Process -Name $processName -ErrorAction SilentlyContinue |
-    Where-Object { -not $_.HasExited }
+    Where-Object { $_.SessionId -eq $sessionId -and -not $_.HasExited }
 if ($existing) {
-    Write-Host "Inkdrop is already running." -ForegroundColor Cyan
+    Write-Verbose "Inkdrop is already running."
     exit 0
 }
 
-Write-Host "Running Inkdrop..." -ForegroundColor Cyan
-$env:INKDROP_START_MINIMIZED = "1"
+# Keep Electron from attaching to the sign-in task's PowerShell console.
+$previousNoAttach = $env:ELECTRON_NO_ATTACH_CONSOLE
 try {
-    Start-Process -FilePath $exePath
+    $env:ELECTRON_NO_ATTACH_CONSOLE = "1"
+    $app = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path -Parent $exePath) -WindowStyle Hidden -PassThru
 } finally {
-    Remove-Item Env:\INKDROP_START_MINIMIZED -ErrorAction SilentlyContinue
+    $env:ELECTRON_NO_ATTACH_CONSOLE = $previousNoAttach
+}
+
+# Only close the new main window when Inkdrop will keep running in the tray.
+$configPath = Join-Path $env:APPDATA "Inkdrop\config.json"
+$config = Get-Content -LiteralPath $configPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($config.'*'.core.runInBackground -ne $true) { exit 0 }
+$deadline = [DateTime]::UtcNow.AddSeconds(45)
+while ([DateTime]::UtcNow -lt $deadline) {
+    $app.Refresh()
+    if ($app.HasExited) { break }
+    if ($app.MainWindowHandle -ne [IntPtr]::Zero) {
+        [void]$app.CloseMainWindow()
+        break
+    }
+    Start-Sleep -Milliseconds 100
 }
